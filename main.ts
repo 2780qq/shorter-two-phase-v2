@@ -12,8 +12,10 @@ import { initTables, solve } from './twophase.mjs';
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// One set is 10 cubes; the budget is split evenly so the whole set fits the wall and no cube starves.
-const PER_CUBE_NODES = 220_000_000;
+// One set is 10 cubes and one wall of 60 s covers them all. The search is bounded by nodes, so its cost
+// is the same on every machine and on every run; this budget was sized on a fast machine and leaves room
+// for a grading host several times slower.
+const PER_CUBE_NODES = 50_000_000;
 
 initTables();
 
